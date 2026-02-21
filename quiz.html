@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Q&A Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #F4F7FC;
+            color: #1E2A3A;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #0B1622 0%, #1A2B3E 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4A90E2, #7FB3F0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: #E5E9F0;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #4A90E2;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74,144,226,0.3);
+        }
+
+        .nav-links a.active {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        .quiz-categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-btn {
+            background: white;
+            border: 1px solid #E5E9F0;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover {
+            background: #4A90E2;
+            color: white;
+            border-color: #4A90E2;
+        }
+
+        .category-btn.active {
+            background: #4A90E2;
+            color: white;
+            border-color: #4A90E2;
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 1px solid #E5E9F0;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(74,144,226,0.2);
+            border-color: #4A90E2;
+        }
+
+        .quiz-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .quiz-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .quiz-card:hover .quiz-image img {
+            transform: scale(1.1);
+        }
+
+        .difficulty-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .difficulty-badge.beginner {
+            background: #7ED321;
+            color: white;
+        }
+
+        .difficulty-badge.intermediate {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .difficulty-badge.advanced {
+            background: #F5A623;
+            color: white;
+        }
+
+        .quiz-content {
+            padding: 1.5rem;
+        }
+
+        .quiz-content h3 {
+            color: #0B1622;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .quiz-content p {
+            color: #5D6D7E;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .quiz-meta {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: #95A5A6;
+            font-size: 0.9rem;
+        }
+
+        .quiz-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #E5E9F0;
+        }
+
+        .rating {
+            color: #F1C40F;
+            font-weight: 600;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .start-btn:hover {
+            background: linear-gradient(135deg, #2C3E50, #4A90E2);
+            transform: scale(1.05);
+        }
+
+        .featured-quiz {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            border-radius: 24px;
+            padding: 3rem;
+            color: white;
+            margin: 4rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .featured-quiz-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .featured-quiz-content p {
+            color: #E5E9F0;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .featured-quiz-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .featured-quiz-stats div {
+            text-align: center;
+        }
+
+        .featured-quiz-stats .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4A90E2;
+            display: block;
+        }
+
+        .featured-quiz-stats .label {
+            color: #95A5A6;
+            font-size: 0.9rem;
+        }
+
+        .featured-quiz-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .leaderboard-preview {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .leaderboard-preview h2 {
+            color: #0B1622;
+            margin-bottom: 2rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #E5E9F0;
+            transition: background 0.3s;
+        }
+
+        .leaderboard-item:hover {
+            background: #F4F7FC;
+        }
+
+        .rank {
+            width: 40px;
+            height: 40px;
+            background: #4A90E2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .leaderboard-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+        }
+
+        .leaderboard-info h4 {
+            color: #0B1622;
+        }
+
+        .leaderboard-info p {
+            color: #95A5A6;
+            font-size: 0.9rem;
+        }
+
+        .score {
+            font-weight: bold;
+            color: #4A90E2;
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #4A90E2;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section a {
+            color: #E5E9F0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4A90E2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #95A5A6;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-grid {
+                grid-template-columns: 1fr;
+            }
+            .featured-quiz {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Q&A Portal</div>
+        <div class="nav-links">
+            <a href="homepage.html">Home</a>
+            <a href="topics.html">Topics</a>
+            <a href="quiz.html" class="active">Quiz</a>
+            <a href="ask.html">Ask</a>
+            <a href="scoreboard.html">Scoreboard</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Test Your Knowledge</h1>
+        <p>Challenge yourself with quizzes from various topics and track your progress</p>
+    </div>
+
+    <main class="main-content">
+        <div class="quiz-categories">
+            <button class="category-btn active">All Quizzes</button>
+            <button class="category-btn">Programming</button>
+            <button class="category-btn">Web Development</button>
+            <button class="category-btn">Data Science</button>
+            <button class="category-btn">Cybersecurity</button>
+            <button class="category-btn">Cloud Computing</button>
+            <button class="category-btn">AI & ML</button>
+        </div>
+
+        <div class="quiz-grid">
+            <div class="quiz-card">
+                <div class="quiz-image">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400" alt="JavaScript Quiz">
+                    <span class="difficulty-badge intermediate">Intermediate</span>
+                </div>
+                <div class="quiz-content">
+                    <h3>JavaScript Mastery</h3>
+                    <p>Test your JavaScript knowledge with 20 challenging questions</p>
+                    <div class="quiz-meta">
+                        <span>📄 20 questions</span>
+                        <span>⏰ 30 mins</span>
+                        <span>👥 2.5k taken</span>
+                    </div>
+                    <div class="quiz-footer">
+                        <span class="rating">★ 4.8 (245 reviews)</span>
+                        <button class="start-btn">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-image">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400" alt="Python Quiz">
+                    <span class="difficulty-badge beginner">Beginner</span>
+                </div>
+                <div class="quiz-content">
+                    <h3>Python Fundamentals</h3>
+                    <p>Learn Python basics with 15 interactive questions</p>
+                    <div class="quiz-meta">
+                        <span>📄 15 questions</span>
+                        <span>⏰ 25 mins</span>
+                        <span>👥 3.8k taken</span>
+                    </div>
+                    <div class="quiz-footer">
+                        <span class="rating">★ 4.9 (512 reviews)</span>
+                        <button class="start-btn">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-image">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400" alt="Data Science Quiz">
+                    <span class="difficulty-badge advanced">Advanced</span>
+                </div>
+                <div class="quiz-content">
+                    <h3>Data Science Pro</h3>
+                    <p>Advanced machine learning and statistics concepts</p>
+                    <div class="quiz-meta">
+                        <span>📄 25 questions</span>
+                        <span>⏰ 45 mins</span>
+                        <span>👥 1.2k taken</span>
+                    </div>
+                    <div class="quiz-footer">
+                        <span class="rating">★ 4.7 (189 reviews)</span>
+                        <button class="start-btn">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-image">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400" alt="React Quiz">
+                    <span class="difficulty-badge intermediate">Intermediate</span>
+                </div>
+                <div class="quiz-content">
+                    <h3>React Developer</h3>
+                    <p>Test your React.js knowledge including hooks and state management</p>
+                    <div class="quiz-meta">
+                        <span>📄 20 questions</span>
+                        <span>⏰ 35 mins</span>
+                        <span>👥 1.8k taken</span>
+                    </div>
+                    <div class="quiz-footer">
+                        <span class="rating">★ 4.8 (312 reviews)</span>
+                        <button class="start-btn">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400" alt="AI Quiz">
+                    <span class="difficulty-badge advanced">Advanced</span>
+                </div>
+                <div class="quiz-content">
+                    <h3>Artificial Intelligence</h3>
+                    <p>Deep learning, neural networks, and AI concepts</p>
+                    <div class="quiz-meta">
+                        <span>📄 30 questions</span>
+                        <span>⏰ 50 mins</span>
+                        <span>👥 980 taken</span>
+                    </div>
+                    <div class="quiz-footer">
+                        <span class="rating">★ 4.6 (156 reviews)</span>
+                        <button class="start-btn">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-image">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400" alt="Cloud Quiz">
+                    <span class="difficulty-badge beginner">Beginner</span>
+                </div>
+                <div class="quiz-content">
+                    <h3>Cloud Computing Basics</h3>
+                    <p>AWS, Azure, and Google Cloud fundamentals</p>
+                    <div class="quiz-meta">
+                        <span>📄 20 questions</span>
+                        <span>⏰ 30 mins</span>
+                        <span>👥 2.1k taken</span>
+                    </div>
+                    <div class="quiz-footer">
+                        <span class="rating">★ 4.8 (278 reviews)</span>
+                        <button class="start-btn">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="featured-quiz">
+            <div class="featured-quiz-content">
+                <h2>Quiz of the Week</h2>
+                <h3 style="color: #4A90E2; font-size: 1.8rem; margin-bottom: 1rem;">Full Stack Developer Challenge</h3>
+                <p>A comprehensive quiz covering frontend, backend, databases, and deployment. Test your full stack development skills with 50 challenging questions.</p>
+                <div class="featured-quiz-stats">
+                    <div>
+                        <span class="number">50</span>
+                        <span class="label">Questions</span>
+                    </div>
+                    <div>
+                        <span class="number">90</span>
+                        <span class="label">Minutes</span>
+                    </div>
+                    <div>
+                        <span class="number">5.2k</span>
+                        <span class="label">Taken</span>
+                    </div>
+                </div>
+                <button class="start-btn" style="background: #4A90E2;">Start Challenge</button>
+            </div>
+            <div class="featured-quiz-image">
+                <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=600" alt="Featured Quiz">
+            </div>
+        </div>
+
+        <div class="leaderboard-preview">
+            <h2>🏆 Top Quiz Takers This Week</h2>
+            <div class="leaderboard-item">
+                <span class="rank">1</span>
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="User">
+                <div class="leaderboard-info">
+                    <h4>Michael Chen</h4>
+                    <p>Completed 12 quizzes</p>
+                </div>
+                <span class="score">2,450 pts</span>
+            </div>
+            <div class="leaderboard-item">
+                <span class="rank">2</span>
+                <img src="https://images.unsplash.com/photo-1494790108777-2fd0cfeb9f3e?w=100" alt="User">
+                <div class="leaderboard-info">
+                    <h4>Sarah Johnson</h4>
+                    <p>Completed 10 quizzes</p>
+                </div>
+                <span class="score">2,180 pts</span>
+            </div>
+            <div class="leaderboard-item">
+                <span class="rank">3</span>
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="User">
+                <div class="leaderboard-info">
+                    <h4>Emily Watson</h4>
+                    <p>Completed 9 quizzes</p>
+                </div>
+                <span class="score">1,950 pts</span>
+            </div>
+            <div class="leaderboard-item">
+                <span class="rank">4</span>
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="User">
+                <div class="leaderboard-info">
+                    <h4>David Kim</h4>
+                    <p>Completed 8 quizzes</p>
+                </div>
+                <span class="score">1,720 pts</span>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="start-btn" onclick="location.href='scoreboard.html'">View Full Leaderboard</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <a href="#">Our Story</a>
+                <a href="#">Mission</a>
+                <a href="#">Team</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h3>Community</h3>
+                <a href="#">Guidelines</a>
+                <a href="#">Blog</a>
+                <a href="#">Forums</a>
+                <a href="#">Events</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">Discord</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Q&A Portal. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

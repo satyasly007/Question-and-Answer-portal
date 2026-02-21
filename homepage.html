@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q&A Portal - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #F4F7FC;
+            color: #1E2A3A;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #0B1622 0%, #1A2B3E 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4A90E2, #7FB3F0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: #E5E9F0;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        .nav-links a:hover {
+            background: #4A90E2;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74,144,226,0.3);
+        }
+
+        .nav-links a.active {
+            background: #4A90E2;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0B1622 0%, #1A2B3E 50%, #2C3E50 100%);
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+            animation: zoomBackground 20s infinite alternate;
+        }
+
+        @keyframes zoomBackground {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-box {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: transparent;
+            color: #1E2A3A;
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #95A5A6;
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            color: white;
+            border: none;
+            padding: 0 2.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #2C3E50, #4A90E2);
+            box-shadow: 0 4px 15px rgba(74,144,226,0.4);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem 2.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(74,144,226,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            display: block;
+            color: #4A90E2;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            color: #E5E9F0;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #0B1622;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            border-radius: 2px;
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #E5E9F0;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(74,144,226,0.2);
+            border-color: #4A90E2;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-card h3 {
+            color: #0B1622;
+            padding: 1.5rem 1.5rem 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .category-card p {
+            padding: 0 1.5rem 1.5rem;
+            color: #5D6D7E;
+        }
+
+        /* Featured Questions */
+        .question-list {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .question-item {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #4A90E2;
+            transition: all 0.3s;
+        }
+
+        .question-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(74,144,226,0.15);
+        }
+
+        .question-item h4 {
+            color: #0B1622;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .question-item p {
+            color: #5D6D7E;
+            line-height: 1.6;
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 2rem;
+            color: #95A5A6;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #E5E9F0;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 4rem 0;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(74,144,226,0.2), rgba(11,22,34,0.2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            padding: 4rem;
+            border-radius: 24px;
+            color: white;
+            margin: 4rem 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            background: rgba(74,144,226,0.1);
+            border-color: #4A90E2;
+        }
+
+        .testimonial-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4A90E2;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            line-height: 1.6;
+            color: #E5E9F0;
+        }
+
+        .testimonial-card h4 {
+            margin-top: 1rem;
+            color: #4A90E2;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200') center/cover fixed;
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 4rem 0;
+        }
+
+        .cta-content {
+            background: linear-gradient(135deg, rgba(11,22,34,0.95), rgba(26,43,62,0.95));
+            padding: 5rem;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #E5E9F0;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cta-btn.primary {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .cta-btn.primary:hover {
+            background: #2C3E50;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(74,144,226,0.3);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #4A90E2;
+        }
+
+        .cta-btn.secondary:hover {
+            background: #4A90E2;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #4A90E2;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section a {
+            color: #E5E9F0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4A90E2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #95A5A6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .stats { flex-direction: column; gap: 1rem; }
+            .image-gallery { grid-template-columns: repeat(2, 1fr); }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+            .cta-content { padding: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Q&A Portal</div>
+        <div class="nav-links">
+            <a href="homepage.html" class="active">Home</a>
+            <a href="topics.html">Topics</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="ask.html">Ask</a>
+            <a href="scoreboard.html">Scoreboard</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Find Answers. Share Knowledge.</h1>
+        <p>Join our community of 50,000+ experts and learners worldwide</p>
+        <div class="search-box">
+            <input type="text" placeholder="Search for questions, topics, or experts...">
+            <button>Search</button>
+        </div>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">50K+</span>
+                <span class="stat-label">Questions</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">25K+</span>
+                <span class="stat-label">Experts</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100K+</span>
+                <span class="stat-label">Answers</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <h2 class="section-title">Popular Topics</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400" alt="Programming">
+                <h3>Programming</h3>
+                <p>Python, JavaScript, Java, C++, and more</p>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400" alt="Technology">
+                <h3>Technology</h3>
+                <p>AI, Cloud Computing, Cybersecurity</p>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400" alt="Science">
+                <h3>Science</h3>
+                <p>Physics, Chemistry, Biology, Research</p>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400" alt="Business">
+                <h3>Business</h3>
+                <p>Marketing, Finance, Management</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Trending Questions</h2>
+        <div class="question-list">
+            <div class="question-item">
+                <h4>How to implement machine learning algorithms from scratch using Python?</h4>
+                <p>Looking for comprehensive resources and guidance on implementing basic ML algorithms without using libraries like scikit-learn...</p>
+                <div class="question-meta">
+                    <span>📄 24 answers</span>
+                    <span>👁️ 1.2K views</span>
+                    <span>⏰ 2 hours ago</span>
+                </div>
+            </div>
+            <div class="question-item">
+                <h4>Best practices for responsive web design in 2024?</h4>
+                <p>What are the current industry standards and techniques for creating responsive websites that work across all devices?</p>
+                <div class="question-meta">
+                    <span>📄 18 answers</span>
+                    <span>👁️ 856 views</span>
+                    <span>⏰ 5 hours ago</span>
+                </div>
+            </div>
+            <div class="question-item">
+                <h4>Understanding quantum computing basics for beginners</h4>
+                <p>Can someone explain qubits, superposition, and quantum entanglement in simple terms with practical examples?</p>
+                <div class="question-meta">
+                    <span>📄 31 answers</span>
+                    <span>👁️ 2.1K views</span>
+                    <span>⏰ 1 day ago</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="Coding">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400" alt="Data Science">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400" alt="Security">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400" alt="AI">
+            </div>
+        </div>
+
+        <div class="testimonials">
+            <h2 style="font-size: 2.2rem; text-align: center;">What Our Community Says</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1494790108777-2fd0cfeb9f3e?w=200" alt="User">
+                    <p>"This platform helped me transition from beginner to professional developer. The community is incredibly supportive!"</p>
+                    <h4>- Sarah Johnson</h4>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="User">
+                    <p>"The quality of answers here is exceptional. I've learned more in 3 months than in years of self-study."</p>
+                    <h4>- Michael Chen</h4>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200" alt="User">
+                    <p>"As an expert, I love sharing knowledge and helping others grow. The scoring system keeps me motivated!"</p>
+                    <h4>- Emily Watson</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Start Your Learning Journey?</h2>
+                <p>Join thousands of learners and experts sharing knowledge every day</p>
+                <div class="cta-buttons">
+                    <button class="cta-btn primary" onclick="location.href='ask.html'">Ask a Question</button>
+                    <button class="cta-btn secondary" onclick="location.href='quiz.html'">Take a Quiz</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <a href="#">Our Story</a>
+                <a href="#">Mission</a>
+                <a href="#">Team</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h3>Community</h3>
+                <a href="#">Guidelines</a>
+                <a href="#">Blog</a>
+                <a href="#">Forums</a>
+                <a href="#">Events</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">Discord</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Q&A Portal. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

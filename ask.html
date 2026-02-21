@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Question - Q&A Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #F4F7FC;
+            color: #1E2A3A;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #0B1622 0%, #1A2B3E 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4A90E2, #7FB3F0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: #E5E9F0;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #4A90E2;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74,144,226,0.3);
+        }
+
+        .nav-links a.active {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: -2rem auto 3rem;
+            padding: 0 5%;
+        }
+
+        .ask-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .ask-form {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            color: #0B1622;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #5D6D7E;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0B1622;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #E5E9F0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #F8FAFD;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4A90E2;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(74,144,226,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 180px;
+        }
+
+        .tag-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border: 2px solid #E5E9F0;
+            border-radius: 12px;
+            background: #F8FAFD;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            font-weight: bold;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .tag-remove:hover {
+            opacity: 1;
+        }
+
+        .tag-input input {
+            border: none;
+            background: transparent;
+            padding: 0.4rem;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .tag-input input:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        .guidelines {
+            background: #F8FAFD;
+            border-left: 4px solid #4A90E2;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .guidelines h4 {
+            color: #0B1622;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .guidelines ul {
+            list-style: none;
+            color: #5D6D7E;
+        }
+
+        .guidelines li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .guidelines li::before {
+            content: "✓";
+            color: #4A90E2;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #2C3E50, #4A90E2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(74,144,226,0.3);
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-card h3 {
+            color: #0B1622;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .similar-question {
+            padding: 1rem 0;
+            border-bottom: 1px solid #E5E9F0;
+        }
+
+        .similar-question:last-child {
+            border-bottom: none;
+        }
+
+        .similar-question h4 {
+            color: #4A90E2;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .similar-question h4:hover {
+            text-decoration: underline;
+        }
+
+        .similar-question p {
+            color: #95A5A6;
+            font-size: 0.9rem;
+        }
+
+        .tip-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .tip-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tip-content h4 {
+            color: #0B1622;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .tip-content p {
+            color: #5D6D7E;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+        }
+
+        .stats-card h3 {
+            color: white;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-row span:first-child {
+            color: #95A5A6;
+        }
+
+        .stat-row span:last-child {
+            color: #4A90E2;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #4A90E2;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section a {
+            color: #E5E9F0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4A90E2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #95A5A6;
+        }
+
+        @media (max-width: 768px) {
+            .ask-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Q&A Portal</div>
+        <div class="nav-links">
+            <a href="homepage.html">Home</a>
+            <a href="topics.html">Topics</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="ask.html" class="active">Ask</a>
+            <a href="scoreboard.html">Scoreboard</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Ask Your Question</h1>
+        <p>Get help from our community of 25,000+ experts</p>
+    </div>
+
+    <main class="main-content">
+        <div class="ask-container">
+            <div class="ask-form">
+                <div class="form-header">
+                    <h2>Write Your Question</h2>
+                    <p>Be specific and detailed to get the best answers</p>
+                </div>
+
+                <form>
+                    <div class="form-group">
+                        <label>Question Title *</label>
+                        <input type="text" placeholder="e.g., How to implement authentication in React using JWT?" value="How to implement authentication in React using JWT tokens?">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select>
+                            <option>Select a category</option>
+                            <option selected>Web Development</option>
+                            <option>Programming</option>
+                            <option>Data Science</option>
+                            <option>Cybersecurity</option>
+                            <option>Cloud Computing</option>
+                            <option>Mobile Development</option>
+                            <option>Artificial Intelligence</option>
+                            <option>DevOps</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Question Details *</label>
+                        <textarea>I'm building a React application and need to implement authentication using JWT tokens. I have a backend API that returns tokens upon login. What's the best practice for storing these tokens and managing authentication state in React? Also, how do I handle token refresh and protected routes?
+
+I've tried using localStorage but heard about security concerns. What's the recommended approach?</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tags</label>
+                        <div class="tag-input">
+                            <span class="tag">react <span class="tag-remove">×</span></span>
+                            <span class="tag">jwt <span class="tag-remove">×</span></span>
+                            <span class="tag">authentication <span class="tag-remove">×</span></span>
+                            <span class="tag">security <span class="tag-remove">×</span></span>
+                            <input type="text" placeholder="Add a tag...">
+                        </div>
+                    </div>
+
+                    <div class="guidelines">
+                        <h4>📝 Asking Guidelines</h4>
+                        <ul>
+                            <li>Be specific and clear about your question</li>
+                            <li>Include relevant code snippets if applicable</li>
+                            <li>Explain what you've already tried</li>
+                            <li>Use appropriate tags for better visibility</li>
+                            <li>Check for similar questions before posting</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Post Your Question</button>
+                </form>
+            </div>
+
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>📋 Similar Questions</h3>
+                    <div class="similar-question">
+                        <h4>How to implement JWT authentication in React with refresh tokens?</h4>
+                        <p>5 answers • 2 days ago</p>
+                    </div>
+                    <div class="similar-question">
+                        <h4>Best practices for storing JWT tokens in React applications</h4>
+                        <p>8 answers • 1 week ago</p>
+                    </div>
+                    <div class="similar-question">
+                        <h4>React protected routes with JWT authentication</h4>
+                        <p>3 answers • 3 days ago</p>
+                    </div>
+                    <div class="similar-question">
+                        <h4>How to handle token expiration in React with JWT?</h4>
+                        <p>4 answers • 5 days ago</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>💡 Pro Tips</h3>
+                    <div class="tip-item">
+                        <div class="tip-icon">1</div>
+                        <div class="tip-content">
+                            <h4>Be Specific</h4>
+                            <p>Clear questions get answered 3x faster</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">2</div>
+                        <div class="tip-content">
+                            <h4>Show Your Code</h4>
+                            <p>Include relevant code snippets for better context</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">3</div>
+                        <div class="tip-content">
+                            <h4>Mention What You've Tried</h4>
+                            <p>Helps experts understand your approach</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card stats-card">
+                    <h3>📊 Community Stats</h3>
+                    <div class="stat-row">
+                        <span>Questions asked today</span>
+                        <span>234</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Answered questions</span>
+                        <span>189</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Experts online</span>
+                        <span>127</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Average response time</span>
+                        <span>15 mins</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <a href="#">Our Story</a>
+                <a href="#">Mission</a>
+                <a href="#">Team</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h3>Community</h3>
+                <a href="#">Guidelines</a>
+                <a href="#">Blog</a>
+                <a href="#">Forums</a>
+                <a href="#">Events</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">Discord</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Q&A Portal. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

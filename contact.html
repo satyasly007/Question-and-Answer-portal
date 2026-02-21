@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Q&A Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #F4F7FC;
+            color: #1E2A3A;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #0B1622 0%, #1A2B3E 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4A90E2, #7FB3F0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: #E5E9F0;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #4A90E2;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74,144,226,0.3);
+        }
+
+        .nav-links a.active {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: -2rem auto 3rem;
+            padding: 0 5%;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h2 {
+            color: #0B1622;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #F8FAFD;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, #F8FAFD, #E5E9F0);
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .info-text h4 {
+            color: #0B1622;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-text p {
+            color: #5D6D7E;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: #F4F7FC;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4A90E2;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 1px solid #E5E9F0;
+        }
+
+        .social-link:hover {
+            background: #4A90E2;
+            color: white;
+            transform: translateY(-5px);
+            border-color: #4A90E2;
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-form h2 {
+            color: #0B1622;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0B1622;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #E5E9F0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #F8FAFD;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4A90E2;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(74,144,226,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #2C3E50, #4A90E2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(74,144,226,0.3);
+        }
+
+        .map-section {
+            margin: 4rem 0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .map-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 4rem 0;
+        }
+
+        .faq-section h2 {
+            color: #0B1622;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .faq-item {
+            padding: 1.5rem;
+            background: #F8FAFD;
+            border-radius: 16px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(74,144,226,0.15);
+            background: white;
+        }
+
+        .faq-item h3 {
+            color: #4A90E2;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .faq-item p {
+            color: #5D6D7E;
+            line-height: 1.6;
+        }
+
+        .office-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 4rem 0;
+        }
+
+        .office-img {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 200px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .office-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .office-img:hover img {
+            transform: scale(1.1);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #4A90E2;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section a {
+            color: #E5E9F0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4A90E2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #95A5A6;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .office-images {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Q&A Portal</div>
+        <div class="nav-links">
+            <a href="homepage.html">Home</a>
+            <a href="topics.html">Topics</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="ask.html">Ask</a>
+            <a href="scoreboard.html">Scoreboard</a>
+            <a href="contact.html" class="active">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Get in Touch</h1>
+        <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+    </div>
+
+    <main class="main-content">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+                
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h4>Visit Our Office</h4>
+                        <p>123 Knowledge Street<br>San Francisco, CA 94105<br>United States</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h4>Call Us</h4>
+                        <p>+1 (555) 123-4567<br>Mon-Fri, 9:00 AM - 6:00 PM PST</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-text">
+                        <h4>Email Us</h4>
+                        <p>support@qaportal.com<br>hello@qaportal.com</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">t</a>
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">ig</a>
+                    <a href="#" class="social-link">gh</a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2>Send a Message</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" placeholder="John Doe" value="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" placeholder="john@example.com" value="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select>
+                            <option>General Inquiry</option>
+                            <option selected>Technical Support</option>
+                            <option>Partnership Opportunities</option>
+                            <option>Report an Issue</option>
+                            <option>Feedback</option>
+                            <option>Careers</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message *</label>
+                        <textarea>I have a question about the platform. How can I become a verified expert in the Programming category? I've been actively answering questions and would like to contribute more.</textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="office-images">
+            <div class="office-img">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400" alt="Office">
+            </div>
+            <div class="office-img">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400" alt="Office Meeting">
+            </div>
+            <div class="office-img">
+                <img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?w=400" alt="Office Space">
+            </div>
+        </div>
+
+        <div class="map-section">
+            <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cdc1?w=1200" alt="Office Location" class="map-image">
+        </div>
+
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>How quickly do you respond to inquiries?</h3>
+                    <p>We typically respond within 24-48 hours during business days. For urgent matters, we recommend using our phone support during business hours.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I become a contributor or expert?</h3>
+                    <p>Yes! We're always looking for knowledgeable contributors. You can apply through our platform by consistently providing high-quality answers and earning reputation points.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do you offer enterprise solutions?</h3>
+                    <p>Absolutely. We provide customized Q&A solutions for companies and educational institutions. Contact our sales team for more information about enterprise plans.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How can I report inappropriate content?</h3>
+                    <p>Use the "Report" button on any question or answer, or contact our moderation team directly through this form with "Report Issue" as the subject.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is the platform free to use?</h3>
+                    <p>Yes, Q&A Portal is completely free for all users. We also offer premium features for power users and organizations.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How do I reset my password?</h3>
+                    <p>Click on "Forgot Password" on the login page and follow the instructions sent to your email. Need help? Contact our support team.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <a href="#">Our Story</a>
+                <a href="#">Mission</a>
+                <a href="#">Team</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h3>Community</h3>
+                <a href="#">Guidelines</a>
+                <a href="#">Blog</a>
+                <a href="#">Forums</a>
+                <a href="#">Events</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">Discord</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Q&A Portal. All rights reserved. Made with ❤️ for the community.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoreboard - Q&A Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #F4F7FC;
+            color: #1E2A3A;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #0B1622 0%, #1A2B3E 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4A90E2, #7FB3F0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: #E5E9F0;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #4A90E2;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74,144,226,0.3);
+        }
+
+        .nav-links a.active {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        .time-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .time-filter {
+            background: white;
+            border: 1px solid #E5E9F0;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .time-filter:hover {
+            background: #4A90E2;
+            color: white;
+            border-color: #4A90E2;
+        }
+
+        .time-filter.active {
+            background: #4A90E2;
+            color: white;
+            border-color: #4A90E2;
+        }
+
+        .top-three {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .top-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            width: 280px;
+            transition: all 0.3s;
+        }
+
+        .top-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .top-card.first {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .top-card.first:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .first .rank-badge {
+            background: #F1C40F;
+            color: #0B1622;
+        }
+
+        .rank-badge.silver {
+            background: #C0C0C0;
+            color: #0B1622;
+        }
+
+        .rank-badge.bronze {
+            background: #CD7F32;
+            color: white;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 1.5rem auto;
+            object-fit: cover;
+            border: 4px solid #4A90E2;
+        }
+
+        .first .avatar {
+            border-color: #F1C40F;
+        }
+
+        .score-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            color: #4A90E2;
+        }
+
+        .first .score-value {
+            color: #F1C40F;
+        }
+
+        .achievement-tag {
+            background: #F4F7FC;
+            color: #4A90E2;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .first .achievement-tag {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .scoreboard-table {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px 120px;
+            background: linear-gradient(135deg, #4A90E2, #2C3E50);
+            color: white;
+            padding: 1.2rem;
+            font-weight: 600;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px 120px;
+            padding: 1.2rem;
+            border-bottom: 1px solid #E5E9F0;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .table-row:hover {
+            background: #F8FAFD;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info span {
+            font-weight: 500;
+        }
+
+        .rank {
+            font-weight: bold;
+            color: #4A90E2;
+        }
+
+        .score {
+            color: #4A90E2;
+            font-weight: bold;
+        }
+
+        .badge {
+            background: #F4F7FC;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #5D6D7E;
+            display: inline-block;
+        }
+
+        .category-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(74,144,226,0.2);
+        }
+
+        .stat-card h3 {
+            color: #0B1622;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4A90E2;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #5D6D7E;
+            font-size: 0.9rem;
+        }
+
+        .achievements-section {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            border-radius: 24px;
+            padding: 3rem;
+            color: white;
+            margin: 4rem 0;
+        }
+
+        .achievements-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+        }
+
+        .achievement-item {
+            text-align: center;
+        }
+
+        .achievement-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            border: 2px solid #4A90E2;
+            transition: all 0.3s;
+        }
+
+        .achievement-item:hover .achievement-icon {
+            background: #4A90E2;
+            transform: scale(1.1);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #0B1622, #1A2B3E);
+            color: white;
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #4A90E2;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section a {
+            color: #E5E9F0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4A90E2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #95A5A6;
+        }
+
+        @media (max-width: 768px) {
+            .table-header, .table-row {
+                grid-template-columns: 60px 1fr 80px 80px 80px;
+                font-size: 0.9rem;
+            }
+            .category-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .achievement-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Q&A Portal</div>
+        <div class="nav-links">
+            <a href="homepage.html">Home</a>
+            <a href="topics.html">Topics</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="ask.html">Ask</a>
+            <a href="scoreboard.html" class="active">Scoreboard</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Community Scoreboard</h1>
+        <p>Top contributors helping others learn and grow</p>
+    </div>
+
+    <main class="main-content">
+        <div class="time-filters">
+            <button class="time-filter active">All Time</button>
+            <button class="time-filter">This Month</button>
+            <button class="time-filter">This Week</button>
+            <button class="time-filter">Today</button>
+        </div>
+
+        <div class="top-three">
+            <div class="top-card">
+                <div class="rank-badge silver">2</div>
+                <img src="https://images.unsplash.com/photo-1494790108777-2fd0cfeb9f3e?w=200" alt="User" class="avatar">
+                <h3>Sarah Chen</h3>
+                <p style="color: #5D6D7E; margin-bottom: 0.5rem;">AI & ML Expert</p>
+                <div class="score-value">8,547</div>
+                <div class="achievement-tag">🏆 5 Gold Badges</div>
+            </div>
+
+            <div class="top-card first">
+                <div class="rank-badge">1</div>
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="User" class="avatar">
+                <h3>Michael Roberts</h3>
+                <p style="color: #E5E9F0; margin-bottom: 0.5rem;">Full Stack Developer</p>
+                <div class="score-value">12,890</div>
+                <div class="achievement-tag">👑 Top Contributor</div>
+            </div>
+
+            <div class="top-card">
+                <div class="rank-badge bronze">3</div>
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200" alt="User" class="avatar">
+                <h3>Emily Watson</h3>
+                <p style="color: #5D6D7E; margin-bottom: 0.5rem;">Cybersecurity Pro</p>
+                <div class="score-value">7,234</div>
+                <div class="achievement-tag">🔐 Security Expert</div>
+            </div>
+        </div>
+
+        <div class="scoreboard-table">
+            <div class="table-header">
+                <div>Rank</div>
+                <div>User</div>
+                <div>Questions</div>
+                <div>Answers</div>
+                <div>Score</div>
+            </div>
+
+            <div class="table-row">
+                <div class="rank">4</div>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="User">
+                    <span>David Kim</span>
+                </div>
+                <div>156</div>
+                <div>423</div>
+                <div class="score">6,890</div>
+            </div>
+
+            <div class="table-row">
+                <div class="rank">5</div>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100" alt="User">
+                    <span>Lisa Anderson</span>
+                </div>
+                <div>134</div>
+                <div>389</div>
+                <div class="score">5,678</div>
+            </div>
+
+            <div class="table-row">
+                <div class="rank">6</div>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=100" alt="User">
+                    <span>James Wilson</span>
+                </div>
+                <div>112</div>
+                <div>356</div>
+                <div class="score">4,932</div>
+            </div>
+
+            <div class="table-row">
+                <div class="rank">7</div>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=100" alt="User">
+                    <span>Maria Garcia</span>
+                </div>
+                <div>98</div>
+                <div>312</div>
+                <div class="score">4,156</div>
+            </div>
+
+            <div class="table-row">
+                <div class="rank">8</div>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="User">
+                    <span>Alex Thompson</span>
+                </div>
+                <div>87</div>
+                <div>298</div>
+                <div class="score">3,845</div>
+            </div>
+
+            <div class="table-row">
+                <div class="rank">9</div>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" alt="User">
+                    <span>Rachel Green</span>
+                </div>
+                <div>76</div>
+                <div>267</div>
+                <div class="score">3,234</div>
+            </div>
+
+            <div class="table-row">
+                <div class="rank">10</div>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt="User">
+                    <span>Thomas Brown</span>
+                </div>
+                <div>65</div>
+                <div>234</div>
+                <div class="score">2,901</div>
+            </div>
+        </div>
+
+        <div class="category-stats">
+            <div class="stat-card">
+                <h3>Programming</h3>
+                <div class="stat-number">15.2K</div>
+                <div class="stat-label">Total Answers</div>
+            </div>
+            <div class="stat-card">
+                <h3>Data Science</h3>
+                <div class="stat-number">8.7K</div>
+                <div class="stat-label">Total Answers</div>
+            </div>
+            <div class="stat-card">
+                <h3>Web Dev</h3>
+                <div class="stat-number">12.4K</div>
+                <div class="stat-label">Total Answers</div>
+            </div>
+            <div class="stat-card">
+                <h3>Cybersecurity</h3>
+                <div class="stat-number">6.9K</div>
+                <div class="stat-label">Total Answers</div>
+            </div>
+        </div>
+
+        <div class="achievements-section">
+            <h2>🏅 Available Achievements</h2>
+            <div class="achievement-grid">
+                <div class="achievement-item">
+                    <div class="achievement-icon">⭐</div>
+                    <h4>Rising Star</h4>
+                    <p style="color: #95A5A6; font-size: 0.9rem;">100 points</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🔰</div>
+                    <h4>Helpful Hand</h4>
+                    <p style="color: #95A5A6; font-size: 0.9rem;">50 answers</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">💡</div>
+                    <h4>Innovator</h4>
+                    <p style="color: #95A5A6; font-size: 0.9rem;">10 accepted answers</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">👑</div>
+                    <h4>Expert</h4>
+                    <p style="color: #95A5A6; font-size: 0.9rem;">1000 points</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🏆</div>
+                    <h4>Champion</h4>
+                    <p style="color: #95A5A6; font-size: 0.9rem;">Top 10</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <a href="#">Our Story</a>
+                <a href="#">Mission</a>
+                <a href="#">Team</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h3>Community</h3>
+                <a href="#">Guidelines</a>
+                <a href="#">Blog</a>
+                <a href="#">Forums</a>
+                <a href="#">Events</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">Discord</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Q&A Portal. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
